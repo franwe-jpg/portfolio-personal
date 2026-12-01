@@ -39,12 +39,13 @@ Transferencia por red, comprimida:
 
 Runtime, escena casa (la más cargada): 106 draw calls, 7.700 triángulos, 66 geometrías, 22 programas de shader, heap JS ≈ 14 MB.
 
-Modo celular ya existente: sin sombras, pixel ratio ≤ 1,5, menos personajes. El loop de render solo corre en la página `mundo` con la pestaña visible.
+Modo celular ya existente: sin sombras, pixel ratio ≤ 1,5, menos compañeros en la universidad (la oficina muestra a todos desde el 2026-12-01). El loop de render solo corre en la página `mundo` con la pestaña visible.
 
 No se midieron fps reales: las capturas headless usan GPU por software. Si hace falta, probar en un celular real.
 
 ## Decisiones
 
+- **2026-12-01** — Oficina en el celular: se ven los tres compañeros. Antes `scenes/office.ts` sentaba solo a la chica de enfrente de Franco cuando `MOBILE` y dejaban vacíos los escritorios de la otra isla. Ahora la pareja de la otra isla aparece en todos los dispositivos (son dos figuras más, sin sombras en móvil). La universidad sigue con 3 compañeros en móvil. Verificado con captura en 390×844 táctil, sin errores de consola.
 - **2026-11-22** — Hoja del chat en el celular: costaba acertarle al asa (26 px de alto) para bajarla. Ahora el asa y toda la barra de título debajo forman una sola zona para arrastrar (`bindHandle` en `panel.ts`; `touch-action: none` en `.panel-head` solo en móvil). Los botones de cerrar y volver conservan su toque. Con la hoja arriba, un toque sin arrastre sobre el título no hace nada (antes un toque al asa enfocaba el campo y abría el teclado); con la hoja abajo, un toque la sube igual que antes. Verificado con toques CDP: bajar desde el texto del título, subir arrastrando, subir con un toque y cerrar. En `astro dev` la barra de herramientas de Astro tapa la hoja bajada: hay que ocultarla en las pruebas (en producción no existe).
 - **2026-11-22** — En el celular, después de un zoom o arrastre con los dedos, ya no se podía tocar el reloj ni a Franco (rama `fix/correcciones-mundo`):
   - **Causa.** Los toques no estaban fijos en una posición: el raycast usa la cámara actualizada. Lo que fallaba era el mapa de dedos de `world/input.ts`. Si un segundo dedo caía cerca de la barra de volumen (la zona de 22 px agregada el 2026-11-21 lo hacía fácil en un pinch en la casa), arrancaba el arrastre de volumen, y al levantar el primer dedo `endDrag` cortaba ese arrastre sin sacarlo del mapa. Desde ahí cada toque nuevo contaba como segundo dedo de un pinch y no se podía tocar nada hasta recargar. Reproducido con toques CDP (después del gesto, el toque sobre Franco no abría el chat).
