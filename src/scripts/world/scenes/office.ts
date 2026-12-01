@@ -2,7 +2,7 @@ import * as T from 'three';
 import { REDUCE } from '../../env';
 import { Batch } from '../batch';
 import { makeClock } from '../clock';
-import { MOBILE, SCENE_X } from '../config';
+import { SCENE_X } from '../config';
 import { makeFranco, makePerson, type Person } from '../figure';
 import { floorGlow, windowGlow, windowLight } from '../lights';
 import { mat } from '../materials';
@@ -163,7 +163,7 @@ export function office(scene: T.Scene): Diorama {
   franco.root.rotation.y = -Math.PI / 2;
   root.add(franco.root);
   franco.ring.position.y = -0.5;
-  // Colleagues: the one across from Franco always; the other island only on desktop.
+  // Colleagues: the one across from Franco and the pair on the other island, on every device.
   const people: Person[] = [];
   const seat = (p: Person, st: { x: number; z: number }, ry: number) => {
     p.root.position.set(st.x, 0.53, st.z);
@@ -173,12 +173,10 @@ export function office(scene: T.Scene): Diorama {
   };
   // Across from Franco: red-haired girl with long hair, lilac shirt and black trousers.
   seat(makePerson({ shirt: 0xb08ad0, pants: 0x15181d, skin: 0xe6c7ad, hair: 0xd8642a, long: true }), sA, Math.PI / 2);
-  if (!MOBILE) {
-    // Other island, facing each other: guy with glasses and a brown polo; girl with long black
-    // curls and glasses, white top and light-blue jeans.
-    seat(makePerson({ shirt: 0x6b4a32, collar: 0x80603f, pants: 0x2a2f38, skin: 0xb98a66, hair: 0x1b1e23, glasses: true }), sB, -Math.PI / 2);
-    seat(makePerson({ shirt: 0xeef0f2, pants: 0x6f9cc4, skin: 0xc8a68e, hair: 0x15171b, glasses: true, curly: true, long: true }), sC, Math.PI / 2);
-  }
+  // Other island, facing each other: guy with glasses and a brown polo; girl with long black
+  // curls and glasses, white top and light-blue jeans.
+  seat(makePerson({ shirt: 0x6b4a32, collar: 0x80603f, pants: 0x2a2f38, skin: 0xb98a66, hair: 0x1b1e23, glasses: true }), sB, -Math.PI / 2);
+  seat(makePerson({ shirt: 0xeef0f2, pants: 0x6f9cc4, skin: 0xc8a68e, hair: 0x15171b, glasses: true, curly: true, long: true }), sC, Math.PI / 2);
 
   const glow = new T.PointLight(0xbff5da, 0, 3, 1.4);
   glow.position.set(-2.9, 1.25, -0.6);
